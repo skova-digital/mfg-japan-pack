@@ -1,0 +1,48 @@
+日本向けパック（mfg-japan-pack）
+Copyright 2026 Skova Digital / Kosuke Fukunishi (福西 孝介)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+That license covers everything in this repository except the folder
+base-pinned/claude-for-manufacturing, which keeps its own license, and
+the form templates, the glossary, and the adopted sample forms described in
+the next paragraph.
+
+The form templates (every file in the folder
+plugins/mfg-japan-pack/skills/jp-templates/templates), the glossary
+(plugins/mfg-japan-pack/skills/jp-templates/reference/用語集.md), and the five
+adopted sample forms of the fictitious plant (every file in the folder
+tests/fixtures/demo/docs/様式) are not licensed under the Apache License,
+Version 2.0. They are dedicated to the
+public domain under the CC0 1.0 Universal Public Domain Dedication; the
+full text is in plugins/mfg-japan-pack/skills/jp-templates/LICENSE-CC0-1.0.txt
+(https://creativecommons.org/publicdomain/zero/1.0/legalcode). You may copy,
+modify, distribute, and use them for any purpose, including rewriting them
+as your own company forms, handing blank forms to customers or suppliers,
+and submitting reports made with them, without any condition: no copy of a
+license, no notice of changes, and no copy of this NOTICE is required.
+Where the dedication cannot take effect under applicable law, the fallback
+license in section 3 of CC0 1.0 applies.
+
+The folder base-pinned/claude-for-manufacturing is a copy of Claude for
+Manufacturing 1.0.0, published by Anthropic under the Apache License, Version
+2.0, obtained from https://github.com/anthropics/claude-plugins-official (path
+plugins/claude-for-manufacturing, commit
+73c8cf3ea7e296057b467990f2f5d61b4c922260). The commit holds 94 files. 93 of
+them are included; on 2026-11-24 they were compared with that commit by git
+blob hash and were identical. The one left out is .claude-plugin/icon.png, the
+plugin's icon image, so that no Anthropic brand image is redistributed here;
+the plugin's manifest does not refer to it and the tests do not use it. No
+included file is modified. Copyright in that copy remains with its owner. Its
+license is in base-pinned/claude-for-manufacturing/LICENSE; the copy contains
+no copyright notice line and no NOTICE file of its own. It is included only as
+the reference for the regression tests.
+
+The script plugins/mfg-japan-pack/skills/jp-export-prep/scripts/jp_localize_page.py
+contains, as keys of its translation table, short English display strings that
+the base plugin 1.0.0 (Apache License, Version 2.0) writes on its summary page.
+
+"Claude" is a trademark of Anthropic, PBC. "Claude for Manufacturing" is the
+name of a plugin published by Anthropic. This pack is an unofficial add-on. It
+is not made, sponsored, or endorsed by Anthropic, and it has no affiliation
+with Anthropic. Its own name does not contain "Claude"; the base plugin's name
+appears only to say which plugin this pack is used together with.

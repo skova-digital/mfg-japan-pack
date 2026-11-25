@@ -1,0 +1,12 @@
+{
+  "_about": "このパックを確かめた本体の版と、パックが頼るスクリプト3本の中身の指紋（改行を LF にそろえた SHA-256）。事前確認（--check --base）が導入済みの本体と比べる。書き換えるのは、人が製品フォルダで回帰試験を回し、全件通ったと確かめた後だけ。新しい値は試験の最後に出る。",
+  "plugin": "claude-for-manufacturing",
+  "version": "1.0.0",
+  "commit": "73c8cf3",
+  "tested_on": "2026-11-24",
+  "files": {
+    "skills/morning-plant-pulse/scripts/pulse_compute.py": "82fb14afb074a41b2d580a218e63345df2bcf0007383f15c92bbad4b8a6661e3",
+    "skills/morning-plant-pulse/scripts/render_short.py": "6138a04b801f4fde17ddcd95c732bd973a1281f989cd409a8635823e633d807f",
+    "shared/scripts/plant_setup.py": "699eb4226b202eb777164f050a87679c2de6ca2d15c67d210ceaf9d9f228c460"
+  }
+}

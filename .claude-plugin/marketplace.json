@@ -1,0 +1,17 @@
+{
+  "name": "skova-mfg",
+  "owner": {
+    "name": "Skova Digital / Kosuke Fukunishi"
+  },
+  "metadata": {
+    "description": "Unofficial prototype Japan add-on pack, used together with Anthropic's Claude for Manufacturing plugin. Not affiliated with or endorsed by Anthropic. Local marketplace: nothing here updates on its own. Install the base plugin from the marketplace built into Claude Code, anthropic-plugin-directory."
+  },
+  "plugins": [
+    {
+      "name": "mfg-japan-pack",
+      "source": "./plugins/mfg-japan-pack",
+      "description": "Unofficial prototype add-on (not affiliated with Anthropic), used together with Anthropic's Claude for Manufacturing plugin: prepares Japanese plant exports (Shift_JIS, Japanese headers) and provides Japanese document templates a plant adopts as its own.",
+      "version": "0.6.0"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "mfg-japan-pack",
+  "displayName": "Japan pack (unofficial prototype add-on)",
+  "version": "0.6.0",
+  "description": "Unofficial prototype add-on, used together with Anthropic's claude-for-manufacturing plugin (not affiliated with Anthropic). Prepares Japanese plant exports (Shift_JIS CSV, Japanese headers, combined plan/output files) so the plugin's pulse engine can read them (with a header-based mapping proposal, Japanese date and era normalisation, and Japanese labels for the short Operations page), and provides Japanese controlled-document templates (NCR, corrective action, 8D, quote, supplier RFQ, inspection certificate) that a plant adopts as its own form. Does not modify the base plugin.",
+  "author": {
+    "name": "Skova Digital / Kosuke Fukunishi"
+  },
+  "repository": "https://github.com/skova-digital/mfg-japan-pack",
+  "license": "Apache-2.0 AND CC0-1.0",
+  "keywords": [
+    "manufacturing",
+    "japan",
+    "shift_jis",
+    "csv",
+    "oee"
+  ]
+}

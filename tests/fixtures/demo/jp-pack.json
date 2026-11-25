@@ -1,0 +1,135 @@
+{
+  "pack_config_version": 1,
+  "time_zone": "Asia/Tokyo",
+  "exports": "exports",
+  "prepared": "exports-prep",
+  "confirmed": {
+    "by": "架空の担当者（〇〇工業は試験用の架空の工場）",
+    "on": "2026-11-23",
+    "answers": {
+      "実績数": "不良を含む加工数。良品数は 実績数 − 不良数",
+      "1行の特定": "作業指示番号の列がないため、日付と設備と品番の連結",
+      "停止の時刻": "時刻だけで日付がない。日付の列と連結する",
+      "停止記録の日付": "停止が起きた日。夜勤はない",
+      "サイクルタイム": "秒。1個あたりの標準時間",
+      "数量の単位": "個",
+      "1ファイルの日数": "当日と前日の2日分",
+      "見出し": "1行目が見出し。合計の行はない"
+    },
+    "mapping_digest": "4b7a97ae461a1c0b"
+  },
+  "files": [
+    {
+      "match": "生産実績_*.csv",
+      "pick": "latest",
+      "outputs": [
+        {
+          "file": "output.csv",
+          "columns": {
+            "work_order": {
+              "join": [
+                "日付",
+                "設備",
+                "品番"
+              ],
+              "sep": "-"
+            },
+            "production_day": "日付",
+            "asset_id": "設備",
+            "cell": "ライン",
+            "part_number": "品番",
+            "qty_good": {
+              "sub": [
+                "実績数",
+                "不良数"
+              ]
+            },
+            "qty_scrap": "不良数",
+            "uom": {
+              "value": "個"
+            }
+          }
+        },
+        {
+          "file": "plan.csv",
+          "columns": {
+            "part_number": "品番",
+            "planned_qty": "計画数",
+            "plan_date": "日付",
+            "asset_id": "設備",
+            "work_center": "設備",
+            "cell": "ライン",
+            "planned_hours": {
+              "div": [
+                "計画稼働時間(分)",
+                60
+              ]
+            }
+          }
+        },
+        {
+          "file": "routings.csv",
+          "dedupe": true,
+          "columns": {
+            "part_number": "品番",
+            "op_seq": {
+              "value": "10"
+            },
+            "work_center": "設備",
+            "run_min_per_unit": {
+              "div": [
+                "サイクルタイム(秒)",
+                60
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "match": "設備停止記録_*.csv",
+      "pick": "latest",
+      "outputs": [
+        {
+          "file": "downtime.csv",
+          "columns": {
+            "asset_id": "設備",
+            "started_at": {
+              "join": [
+                "日付",
+                "停止開始"
+              ],
+              "sep": " "
+            },
+            "ended_at": {
+              "join": [
+                "日付",
+                "停止終了"
+              ],
+              "sep": " "
+            },
+            "reason_code": "停止区分",
+            "reason_text": "停止理由"
+          }
+        }
+      ]
+    },
+    {
+      "match": "保全作業指示.csv",
+      "pick": "latest",
+      "outputs": [
+        {
+          "file": "maintenance.csv",
+          "columns": {
+            "maintenance_wo": "作業指示番号",
+            "asset_id": "設備",
+            "opened_date": "発行日",
+            "status": "状態",
+            "type": "区分",
+            "description": "内容"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "pack_config_version": 1,
+  "time_zone": "Asia/Tokyo",
+  "exports": "exports",
+  "prepared": "exports-prep",
+  "confirmed": {
+    "by": "架空の担当者（試験用の架空の書き出し）",
+    "on": "2026-11-23",
+    "answers": {
+      "実績数": "提案どおり",
+      "1行の特定": "提案どおり",
+      "停止の時刻": "提案どおり",
+      "停止記録の日付": "停止が起きた日。夜勤はない",
+      "サイクルタイム": "提案どおり",
+      "数量の単位": "個",
+      "1ファイルの日数": "当日と前日の2日分",
+      "見出し": "1行目が見出し。合計の行はない"
+    },
+    "mapping_digest": "df368f46d6a72b6d"
+  },
+  "files": [
+    {
+      "match": "保全依頼.csv",
+      "pick": "latest",
+      "outputs": [
+        {
+          "file": "maintenance.csv",
+          "columns": {
+            "maintenance_wo": "依頼番号",
+            "asset_id": "号機",
+            "opened_date": "依頼日",
+            "status": "対応状況",
+            "type": "種別",
+            "description": "依頼内容"
+          }
+        }
+      ]
+    },
+    {
+      "match": "生産日報_*.csv",
+      "pick": "latest",
+      "outputs": [
+        {
+          "file": "output.csv",
+          "columns": {
+            "work_order": {
+              "join": [
+                "生産日",
+                "号機",
+                "品目コード"
+              ],
+              "sep": "-"
+            },
+            "production_day": "生産日",
+            "asset_id": "号機",
+            "cell": "職場",
+            "part_number": "品目コード",
+            "qty_good": "良品数",
+            "qty_scrap": "NG数",
+            "uom": {
+              "value": "個"
+            }
+          }
+        },
+        {
+          "file": "plan.csv",
+          "columns": {
+            "part_number": "品目コード",
+            "planned_qty": "生産計画数",
+            "plan_date": "生産日",
+            "asset_id": "号機",
+            "work_center": "号機",
+            "cell": "職場",
+            "planned_hours": {
+              "div": [
+                "負荷時間（分）",
+                60
+              ]
+            }
+          }
+        },
+        {
+          "file": "routings.csv",
+          "dedupe": true,
+          "columns": {
+            "part_number": "品目コード",
+            "op_seq": {
+              "value": "10"
+            },
+            "work_center": "号機",
+            "run_min_per_unit": {
+              "div": [
+                "標準CT（秒）",
+                60
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "match": "設備ロス_*.csv",
+      "pick": "latest",
+      "outputs": [
+        {
+          "file": "downtime.csv",
+          "columns": {
+            "asset_id": "号機",
+            "started_at": "発生時刻",
+            "ended_at": "復旧時刻",
+            "reason_code": "ロス区分",
+            "reason_text": "現象"
+          }
+        }
+      ]
+    }
+  ]
+}

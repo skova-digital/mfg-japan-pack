@@ -1,0 +1,25 @@
+{
+  "_note": "架空の工場のデータで、この版を確かめたときの値。実在の工場での精度を示すものではない。本体 1.0.0（コミット 73c8cf3）、実行時刻 2026-11-21T06:30、時刻帯 Asia/Tokyo",
+  "demo": {
+    "figures": {
+      "oee.2026-11-20.oee": "0.7961",
+      "oee.2026-11-20.availability": "0.9267",
+      "oee.2026-11-20.performance": "0.8745",
+      "oee.2026-11-20.quality": "0.9824",
+      "dt.2026-11-20.minutes": "132",
+      "fresh.days_old": "1"
+    },
+    "checks": 77
+  },
+  "variant": {
+    "figures": {
+      "oee.2026-11-20.oee": "0.8619",
+      "oee.2026-11-20.availability": "0.9311",
+      "oee.2026-11-20.performance": "0.9364",
+      "oee.2026-11-20.quality": "0.9886",
+      "dt.2026-11-20.minutes": "62",
+      "fresh.days_old": "1"
+    },
+    "checks": 67
+  }
+}
